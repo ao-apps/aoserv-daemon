@@ -1,6 +1,6 @@
 /*
  * aoserv-daemon - Server management daemon for the AOServ Platform.
- * Copyright (C) 2008-2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025  AO Industries, Inc.
+ * Copyright (C) 2008-2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -2906,11 +2906,19 @@ public final class HttpdServerManager {
           jkWorkersFile = "conf/workers.properties";
         }
         out.print("    JkWorkersFile ").print(escape(dollarVariable, jkWorkersFile)).print('\n');
+        final String jkRuntimeDirPrefix;
+        if (osvId == OperatingSystemVersion.CENTOS_7_X86_64) {
+          jkRuntimeDirPrefix = "/var/log/httpd";
+        } else if (osvId == OperatingSystemVersion.ROCKY_9_X86_64) {
+          jkRuntimeDirPrefix = "/run/httpd";
+        } else {
+          throw new AssertionError("Unsupported OperatingSystemVersion: " + osv);
+        }
         final String jkShmFile;
         if (escapedName != null) {
-          jkShmFile = "/var/log/httpd@" + escapedName + "/jk-runtime-status";
+          jkShmFile = jkRuntimeDirPrefix + "@" + escapedName + "/jk-runtime-status";
         } else {
-          jkShmFile = "/var/log/httpd/jk-runtime-status";
+          jkShmFile = jkRuntimeDirPrefix + "/jk-runtime-status";
         }
         out.print("    JkShmFile ").print(escape(dollarVariable, jkShmFile)).print('\n');
         final String jkLogFile;
