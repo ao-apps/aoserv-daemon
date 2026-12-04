@@ -100,6 +100,9 @@ import org.apache.commons.lang3.NotImplementedException;
  * <p>TODO: StrictHostCheck ON?  https://httpd.apache.org/docs/2.4/mod/core.html
  * Would this eliminate need for httpd_servers.list_first?</p>
  *
+ * <p>TODO: Could further reduce enabled modules by only considering enabled sites for things that are content-dependent,
+ *          like jshtml or CGI.</p>
+ *
  * @author  AO Industries, Inc.
  */
 public final class HttpdServerManager {
